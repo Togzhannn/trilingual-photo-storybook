@@ -1,0 +1,18 @@
+flowchart TD
+    Root["/ (root)"] -->|"English by default or saved language"| Home
+    subgraph Lang["/{lang}  where lang = kk | ru | en"]
+        Home["/{lang}/home"]
+        Edu["/{lang}/education"]
+        Sub["/{lang}/subjects"]
+        Act["/{lang}/activities"]
+        Hob["/{lang}/hobbies"]
+        Proj["/{lang}/projects"]
+        Con["/{lang}/contact"]
+    end
+    Home --- Edu
+    Home --- Sub
+    Home --- Act
+    Home --- Hob
+    Home --- Proj
+    Home --- Con
+    Unknown["Unknown URL"] --> NF["Not-found page"]
