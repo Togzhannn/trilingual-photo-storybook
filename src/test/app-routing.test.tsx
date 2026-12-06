@@ -14,4 +14,18 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it.each(["en", "kk", "ru"])("keeps all seven pages reachable in %s", (lang) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    for (const page of [
+      "home",
+      "education",
+      "subjects",
+      "activities",
+      "hobbies",
+      "projects",
+      "contact",
+    ]) {
+      expect(router.matchRoutes(`/${lang}/${page}`).at(-1)?.routeId).toBe(`/$lang/${page}`);
+    }
+  });
 });

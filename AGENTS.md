@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the supported TanStack Start file routes and shared layout around the root Outlet; this project cannot be replaced with React Router or a plain Vite SPA.
+- Store all fixed portfolio content and translations in src/data, with English, Kazakh and Russian variants; this keeps presentation separate from verified facts.
+- Keep images and fonts local under public because the owner explicitly requires self-contained media with no remote image requests.
+- Use src/components/portfolio for shared and page presentation; each of the seven pages retains its own route and localized metadata.
+- Read browser preferences only after hydration and write only language, theme and animation settings; no app-owned accounts or tracking.
+- Use native dialog elements for modal focus trapping and restore lightbox trigger focus; all ongoing animations obey the shared motion preference and reduced-motion setting.
