@@ -24,6 +24,12 @@ export const ui = {
   hobbies: tr("Hobbies", "Қызығушылықтар", "Увлечения"),
   projects: tr("Projects", "Жобалар", "Проекты"),
   contact: tr("Plans & contact", "Жоспарлар және байланыс", "Планы и контакты"),
+  linkedin: tr("LinkedIn", "LinkedIn", "LinkedIn"),
+  linkedinAriaLabel: tr(
+    "Togzhan Razuan on LinkedIn (opens in a new tab)",
+    "Тоғжан Разуан LinkedIn желісінде (жаңа қойындыда ашылады)",
+    "Тогжан Разуан в LinkedIn (открывается в новой вкладке)",
+  ),
   privacy: tr("Privacy", "Құпиялық", "Конфиденциальность"),
   skip: tr("Skip to content", "Мазмұнға өту", "Перейти к содержимому"),
   menu: tr("Open navigation", "Мәзірді ашу", "Открыть меню"),

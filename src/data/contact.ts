@@ -1,5 +1,9 @@
 import { tr } from "./i18n";
-export const contact = { github: "https://github.com/Togzhannn", linkedin: "", email: "" };
+export const contact = {
+  github: "https://github.com/Togzhannn",
+  linkedin: "https://www.linkedin.com/in/togzhan-razuan-b4373b332",
+  email: "",
+};
 export const plans = [
   {
     label: tr("Now", "Қазір", "Сейчас"),

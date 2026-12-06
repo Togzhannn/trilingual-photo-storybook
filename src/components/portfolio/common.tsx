@@ -46,9 +46,23 @@ export function Reveal({
     </div>
   );
 }
-export function ExternalButton({ href, children }: { href: string; children: ReactNode }) {
+export function ExternalButton({
+  href,
+  children,
+  ariaLabel,
+}: {
+  href: string;
+  children: ReactNode;
+  ariaLabel?: string;
+}) {
   return (
-    <a className="button secondary-button" href={href} target="_blank" rel="noopener noreferrer">
+    <a
+      className="button secondary-button"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={ariaLabel}
+    >
       {children}
       <ArrowUpRight size={17} />
     </a>

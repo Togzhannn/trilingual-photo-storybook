@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Music, ShieldCheck, ArrowRight, Sprout, Globe } from "lucide-react";
-import { labels } from "@/data/i18n";
+import { labels, ui } from "@/data/i18n";
 import { contact, contactCopy, plans, validateContact } from "@/data/contact";
 import { PageHeader, Reveal, ExternalButton } from "./common";
 import { GithubIcon, LinkedinIcon, usePortfolio } from "./layout";
@@ -64,9 +64,9 @@ export function ContactPage() {
               GitHub
             </ExternalButton>
             {contact.linkedin && (
-              <ExternalButton href={contact.linkedin}>
+              <ExternalButton href={contact.linkedin} ariaLabel={ui.linkedinAriaLabel[lang]}>
                 <LinkedinIcon />
-                LinkedIn
+                {ui.linkedin[lang]}
               </ExternalButton>
             )}
           </div>

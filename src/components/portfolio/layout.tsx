@@ -389,6 +389,17 @@ export function PortfolioLayout({ children }: { children: ReactNode }) {
           <span className="footer-heart" aria-hidden="true">
             ♡
           </span>
+          {contact.linkedin && (
+            <a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={ui.linkedinAriaLabel[lang]}
+            >
+              <LinkedinIcon />
+              <span>{ui.linkedin[lang]}</span>
+            </a>
+          )}
           <Link to="/$lang/contact" params={{ lang }} hash="privacy">
             <ShieldCheck size={14} />
             {ui.privacy[lang]}
