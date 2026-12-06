@@ -1,0 +1,14 @@
+# Apache shared hosting: preserve existing files; route pages to TanStack.
+Options -MultiViews
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Missing media must stay 404, not receive HTML with a misleading 200.
+RewriteRule ^(?:assets|images|fonts)(?:/|$) - [L]
+RewriteRule ^(?:favicon\.png|robots\.txt)$ - [L]
+
+RewriteRule ^ index.html [L]

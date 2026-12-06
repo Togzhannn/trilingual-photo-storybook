@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  ClientOnly,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -114,6 +115,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {import.meta.env["VITE_STATIC_HOSTING"] && <base href="/" />}
         <HeadContent />
       </head>
       <body>
@@ -127,12 +129,16 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  const portfolio = (
+    <PortfolioLayout>
+      <Outlet />
+    </PortfolioLayout>
+  );
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <PortfolioLayout>
-        <Outlet />
-      </PortfolioLayout>
+      {import.meta.env["VITE_STATIC_HOSTING"] ? <ClientOnly>{portfolio}</ClientOnly> : portfolio}
     </QueryClientProvider>
   );
 }
