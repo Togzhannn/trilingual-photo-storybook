@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor Visitor
+    participant Header as Header language selector
+    participant Router as TanStack Router
+    participant Layout as Shared layout (layout.tsx)
+    participant Data as Content data (src/data)
+    participant Store as Browser localStorage
+
+    Visitor->>Header: Choose language (KK / RU / EN)
+    Header->>Router: Navigate to /{lang}/{current page}
+    Router->>Layout: Render page with lang parameter
+    Layout->>Data: Read translated text for lang
+    Data-->>Layout: Localized content
+    Layout->>Layout: Set html lang, page title, meta description
+    Layout->>Store: Save portfolio-language
+    Layout-->>Visitor: Same page shown in selected language
+
+    Note over Visitor,Store: Next visit to "/" redirects to the saved language
