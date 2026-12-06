@@ -39,3 +39,38 @@ use the editor.
 - Keep Apache static output in the separate vite.static.config.ts and scripts export pipeline; npm run build exports only dist/static while the default config preserves Lovable preview/hosting.
 - Normalize static asset URLs only during export and retain the domain-root HTML base plus Apache fallback; this keeps localized deep links working without changing portfolio presentation or translations.
 - Keep the static-only base in RootShell and wrap the portfolio in ClientOnly only for static exports; a shared localized shell must not hydrate root-page markup on a different deep link, and the base must precede preload tags in exported HTML.
+
+## Project scope
+Personal trilingual (Kazakh, Russian, English) portfolio website for Togzhan Razuan (KBTU), built for TSIS #01 Software Engineering. Seven pages: home, education, subjects, activities, hobbies, projects, contact. Static hosting on InfinityFree (Apache). No backend, no accounts, no analytics.
+
+## Commands
+- `npm install` — install dependencies
+- `npm run dev` — local dev server
+- `npm test` — Vitest tests (must pass before every commit)
+- `npm run lint` — ESLint (must pass before every commit)
+- `npm run build` — static export to `dist/static` (upload its contents, including `.htaccess`, to `htdocs`)
+
+## Conventions
+- TypeScript strict; Prettier formatting (`npm run format`).
+- Every user-visible string must exist in all three languages (`en`, `kk`, `ru`) via the `tr(en, kk, ru)` helper in `src/data/i18n.ts`. Never add text in only one language.
+- Page titles and meta descriptions come from `src/data/metadata.ts`; keep them localized.
+- Semantic HTML, visible focus states, alt text for every image, keyboard-accessible navigation, respect `prefers-reduced-motion`.
+- Do not add remote images, remote fonts, trackers or third-party scripts.
+- Do not add dependencies without a reason; remove unused code and placeholder text.
+- Commit messages: short imperative summary describing one change.
+
+## Privacy rules
+- Publish only verified, owner-approved facts. Never publish a phone number, home address, grades, documents or private identifiers.
+- Do not invent achievements, subjects or project claims.
+- Do not put secrets, tokens or keys in the repository.
+- Permission is required before publishing information or photos about another person.
+
+## Acceptance criteria (Definition of Done)
+- Site opens over HTTPS with no broken essential links or missing assets.
+- All seven pages are complete in Kazakh, Russian and English; the language can be switched from every page; `<html lang>` matches the page language; Kazakh/Cyrillic characters display correctly.
+- Layout works on desktop and mobile (down to 360 px width).
+- Deep links such as `/kk/projects` work after reload on the hosted site.
+- `npm test` and `npm run lint` pass; changes are traceable to requirements in the report.
+
+## Documentation
+Diagram sources (Mermaid) are in `docs/`. Update them when the architecture, navigation or language-switching behavior changes.
