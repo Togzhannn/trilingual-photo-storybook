@@ -1,0 +1,17 @@
+flowchart LR
+    Visitor((Visitor)) --> Browser["Browser (desktop / mobile)"]
+    Browser -->|HTTPS| Host["InfinityFree static hosting (Apache)"]
+    Host --> HT[".htaccess: serve files, otherwise index.html"]
+    HT --> Shell["index.html + JS/CSS (TanStack Start SPA shell)"]
+
+    subgraph App["React application"]
+        Root["__root.tsx (root shell)"] --> Routes["File routes: index, $lang.home, education, subjects, activities, hobbies, projects, contact"]
+        Routes --> Layout["Shared layout: header, language selector, theme and motion toggle, footer"]
+        Layout --> Pages["Page components (components/portfolio)"]
+        Pages --> Data["Content and translations (src/data: kk / ru / en)"]
+        Pages --> Media["Local images and fonts (public/)"]
+        Layout --> Meta["Localized title and meta description (metadata.ts)"]
+    end
+
+    Shell --> Root
+    Layout <--> Store[("localStorage: language, theme, animations")]
