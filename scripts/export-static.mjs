@@ -26,4 +26,6 @@ async function transform(directory) {
 await transform(destination);
 // Vite metadata is build tooling, not something Apache needs to serve.
 await rm(join(destination, ".vite"), { recursive: true, force: true });
-console.log("Static site ready: upload the CONTENTS of dist/static to htdocs, including .htaccess.");
+console.log(
+  "Static site ready: upload the CONTENTS of dist/static to htdocs, including .htaccess.",
+);

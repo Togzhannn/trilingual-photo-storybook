@@ -2313,24 +2313,6 @@ button {
   }
 }
 
-.navigation {
-  position: relative;
-}
-.nav-indicator {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 46px;
-  border-radius: 9px;
-  background: var(--primary);
-  box-shadow: 3px 3px 0 var(--accent);
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.nav-link.active {
-  background: transparent;
-  box-shadow: none;
-}
 .background-blobs {
   position: absolute;
   inset: 0;

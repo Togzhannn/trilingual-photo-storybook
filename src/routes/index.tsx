@@ -11,7 +11,9 @@ function Index() {
       const lang = localStorage.getItem("portfolio-language");
       if (isLang(lang) && lang !== "en")
         void navigate({ to: "/$lang/home", params: { lang }, replace: true });
-    } catch {}
+    } catch {
+      // Browser preferences are optional when storage is unavailable.
+    }
   }, [navigate]);
   return <HomePage />;
 }

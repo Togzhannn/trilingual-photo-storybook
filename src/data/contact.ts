@@ -48,9 +48,9 @@ export const contactCopy = {
   ),
   privacyTitle: tr("Privacy statement", "Құпиялық мәлімдемесі", "Заявление о конфиденциальности"),
   privacy: tr(
-    "This site publishes only information I chose to share. There is no tracking or analytics. Only language, theme and animation choices are stored in your browser. A message sent through the form goes through your own email app.",
-    "Бұл сайтта тек өзім бөлісуді таңдаған ақпарат жарияланады. Бақылау немесе аналитика жоқ. Браузерде тек тіл, тақырып және анимация таңдауы сақталады. Форма арқылы жіберілген хабарлама өзіңіздің электрондық пошта қолданбаңыз арқылы өтеді.",
-    "На сайте опубликована только информация, которой я решила поделиться. Здесь нет отслеживания и аналитики. В браузере сохраняются только настройки языка, темы и анимаций. Сообщение из формы отправляется через ваше собственное почтовое приложение.",
+    "This site publishes only information I chose to share. There is no tracking or analytics. Only language, theme and animation choices are stored in your browser.",
+    "Бұл сайтта тек өзім бөлісуді таңдаған ақпарат жарияланады. Бақылау немесе аналитика жоқ. Браузерде тек тіл, тақырып және анимация таңдауы сақталады.",
+    "На сайте опубликована только информация, которой я решила поделиться. Здесь нет отслеживания и аналитики. В браузере сохраняются только настройки языка, темы и анимаций.",
   ),
   name: tr("Name", "Аты", "Имя"),
   email: tr("Email", "Электрондық пошта", "Электронная почта"),

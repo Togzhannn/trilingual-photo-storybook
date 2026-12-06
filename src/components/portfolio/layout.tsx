@@ -102,7 +102,6 @@ export function PortfolioLayout({ children }: { children: ReactNode }) {
   const modal = useRef<HTMLDialogElement>(null);
   const menuDialog = useRef<HTMLDialogElement>(null);
   const eggDialog = useRef<HTMLDialogElement>(null);
-  const navIndex = (Object.keys(destinations) as Page[]).indexOf(page);
   const priorFocus = useRef<HTMLElement | null>(null);
   const cursor = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -111,7 +110,9 @@ export function PortfolioLayout({ children }: { children: ReactNode }) {
     try {
       savedTheme = localStorage.getItem("portfolio-theme");
       savedMotion = localStorage.getItem("portfolio-animations");
-    } catch {}
+    } catch {
+      // Browser preferences are optional when storage is unavailable.
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     setDark(
       savedTheme
@@ -137,7 +138,9 @@ export function PortfolioLayout({ children }: { children: ReactNode }) {
       ?.setAttribute("content", pages[page].subtitle[lang]);
     try {
       localStorage.setItem("portfolio-language", lang);
-    } catch {}
+    } catch {
+      // Browser preferences are optional when storage is unavailable.
+    }
     setDrawer(false);
   }, [lang, page]);
   useEffect(() => {
@@ -200,14 +203,18 @@ export function PortfolioLayout({ children }: { children: ReactNode }) {
     setDark(!dark);
     try {
       localStorage.setItem("portfolio-theme", !dark ? "dark" : "light");
-    } catch {}
+    } catch {
+      // Browser preferences are optional when storage is unavailable.
+    }
   };
   const changeAnimations = () => {
     const value = !animations && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setAnimations(value);
     try {
       localStorage.setItem("portfolio-animations", value ? "on" : "off");
-    } catch {}
+    } catch {
+      // Browser preferences are optional when storage is unavailable.
+    }
   };
   const languages = (
     <div className="language-switch" aria-label={ui.language[lang]}>
@@ -259,11 +266,6 @@ export function PortfolioLayout({ children }: { children: ReactNode }) {
         <span className="profile-rule" aria-hidden="true" />
       </div>
       <nav aria-label={ui.menu[lang]} className="navigation">
-        <span
-          className="nav-indicator"
-          aria-hidden="true"
-          style={{ transform: `translateY(${navIndex * 53}px)` }}
-        />
         {(Object.keys(destinations) as Page[]).map((key) => {
           const Icon = navIcons[key];
           return (

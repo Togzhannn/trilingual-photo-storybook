@@ -34,6 +34,7 @@ use the editor.
 - Store all fixed portfolio content and translations in src/data, with English, Kazakh and Russian variants; this keeps presentation separate from verified facts.
 - Keep images and fonts local under public because the owner explicitly requires self-contained media with no remote image requests.
 - Use src/components/portfolio for shared and page presentation; each of the seven pages retains its own route and localized metadata.
+- Apply the active navigation highlight directly to its link so wrapped translations determine its size and position in both navigation layouts.
 - Read browser preferences only after hydration and write only language, theme and animation settings; no app-owned accounts or tracking.
 - Use native dialog elements for modal focus trapping and restore lightbox trigger focus; all ongoing animations obey the shared motion preference and reduced-motion setting.
 - Keep Apache static output in the separate vite.static.config.ts and scripts export pipeline; npm run build exports only dist/static while the default config preserves Lovable preview/hosting.
